@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интермеханика | Измерительный инструмент Mitutoyo</title>
+    
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Цветовая палитра Mitutoyo и переменные --- */
+        :root {
+            --mitutoyo-orange: #f37021;
+            --mitutoyo-orange-hover: #d15a13;
+            --dark-bg: #1a1a1a;
+            --dark-gray: #333333;
+            --light-gray: #f4f5f7;
+            --white: #ffffff;
+            --text-main: #4a4a4a;
+        }
+
+        /* --- Базовые настройки и плавная прокрутка --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Плавная прокрутка */
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Навигационное меню (Sticky) --- */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--mitutoyo-orange);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 600;
+            color: var(--dark-gray);
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--mitutoyo-orange);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--mitutoyo-orange);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Бургер-меню для мобильных */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark-gray);
+            margin: 4px 0;
+        }
+
+        /* --- Главный экран (Hero Section) --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(26, 26, 26, 0.7), rgba(26, 26, 26, 0.7)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero h1 span {
+            color: var(--mitutoyo-orange);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--white);
+            background-color: var(--mitutoyo-orange);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.8s both;
+            box-shadow: 0 4px 15px rgba(243, 112, 33, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--mitutoyo-orange-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(243, 112, 33, 0.6);
+        }
+
+        /* --- Общие стили секций --- */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-gray);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--mitutoyo-orange);
+            margin: 15px auto 0;
+        }
+
+        /* --- О компании --- */
+        .about-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.02);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 4px solid var(--mitutoyo-orange);
+            border-radius: 8px;
+            z-index: -1;
+        }
+
+        /* --- Продукция (Кратко) --- */
+        .products {
+            background-color: var(--light-gray);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--mitutoyo-orange);
+        }
+
+        .product-card i {
+            font-size: 3rem;
+            color: var(--mitutoyo-orange);
+            margin-bottom: 20px;
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+
+        /* --- Контакты --- */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--dark-gray);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--mitutoyo-orange);
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        .info-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--dark-gray);
+        }
+
+        .contact-form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--mitutoyo-orange);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* --- Футер --- */
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* --- Анимации --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Адаптивность (Mobile) --- */
+        @media (max-width: 992px) {
+            .about-container, .contact-container {
+                flex-direction: column;
+            }
+            .about-image::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            
+            nav ul {
+                display: none; /* Скрываем меню по умолчанию на мобильных */
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+
+            /* Хайлайт для активации меню без JS */
+            nav input[type="checkbox"]:checked ~ ul {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка и Навигация -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-ruler-combined" style="color: var(--mitutoyo-orange);"></i>
+            Интер<span>механика</span>
+        </div>
+        
+        <nav>
+            <!-- Чекбокс для мобильного меню без использования JavaScript -->
+            <input type="checkbox" id="menu-btn" style="display: none;">
+            <label for="menu-btn" class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            
+            <ul>
+                <li><a href="#hero">Главная</a></li>
+                <li><a href="#about">О компании</a></li>
+                <li><a href="#products">Продукция</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Главный экран -->
+    <section id="hero" class="hero">
+        <h1>Японская <span>точность</span><br>для вашего производства</h1>
+        <p>Специализированный магазин и официальный поставщик измерительного инструмента Mitutoyo</p>
+        <a href="#products" class="btn">Перейти в каталог</a>
+    </section>
+
+    <!-- О компании -->
+    <section id="about">
+        <h2 class="section-title">О компании</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p><strong>ООО «Интермеханика»</strong> — динамично развивающаяся компания, зарегистрированная в 2011 году. Наша главная специализация — поставка высокотехнологичного измерительного инструмента и оборудования от мирового лидера, японской корпорации <strong>Mitutoyo</strong>.</p>
+                <p>За годы работы мы зарекомендовали себя как надежный партнер для промышленных предприятий, лабораторий и производственных цехов. Мы не просто продаем инструмент — мы предлагаем комплексные решения для контроля качества.</p>
+                <p><strong>Наши преимущества:</strong></p>
+                <ul style="list-style-type: none; margin-top: 10px;">
+                    <li><i class="fa-solid fa-check" style="color: var(--mitutoyo-orange); margin-right: 10px;"></i> Только оригинальная сертифицированная продукция</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--mitutoyo-orange); margin-right: 10px;"></i> Профессиональная техническая поддержка и консультации</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--mitutoyo-orange); margin-right: 10px;"></i> Гарантийное и послегарантийное обслуживание</li>
+                </ul>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Измерительный инструмент на производстве">
+            </div>
+        </div>
+    </section>
+
+    <!-- Продукция (Mitutoyo) -->
+    <section id="products" class="products">
+        <h2 class="section-title">Категории инструмента Mitutoyo</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <i class="fa-solid fa-ruler"></i>
+                <h3>Штангенциркули</h3>
+                <p>Высокоточные цифровые, нониусные и циферблатные штангенциркули с защитой от влаги и пыли IP67.</p>
+            </div>
+            <div class="product-card">
+                <i class="fa-solid fa-microscope"></i>
+                <h3>Микрометры</h3>
+                <p>Цифровые и механические микрометры для наружных и внутренних измерений непревзойденной точности.</p>
+            </div>
+            <div class="product-card">
+                <i class="fa-solid fa-gauge"></i>
+                <h3>Индикаторы</h3>
+                <p>Индикаторы часового типа и цифровые индикаторы для контроля биений и отклонений геометрии деталей.</p>
+            </div>
+            <div class="product-card">
+                <i class="fa-solid fa-cube"></i>
+                <h3>Координатно-измерительные машины</h3>
+                <p>Сложные КИМ для 3D контроля качества сложных деталей в условиях лабораторий и цехов.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact">
+        <h2 class="section-title">Свяжитесь с нами</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Информация и график работы</h3>
+                
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Адрес:</h4>
+                        <p>Украина, г. Киев<br>ул. Промышленная, бизнес-центр "Техно"</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Часы работы:</h4>
+                        <p>Понедельник - Пятница: 09:00 - 18:00<br>Суббота - Воскресенье: Выходной</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Телефон:</h4>
+                        <p>+38 (044) 123-45-67<br>+38 (067) 123-45-67</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Email:</h4>
+                        <p>info@intermechanica.com.ua</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form">
+                <h3>Оставить заявку</h3>
+                <input type="text" placeholder="Ваше Имя" required>
+                <input type="email" placeholder="Ваш Email" required>
+                <input type="tel" placeholder="Номер телефона">
+                <textarea placeholder="Какая продукция вас интересует?" required></textarea>
+                <button type="submit" class="btn" style="width: 100%;">Отправить запрос</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <p>&copy; 2023 ООО «Интермеханика». Официальный дилер Mitutoyo. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
